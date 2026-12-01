@@ -539,7 +539,7 @@ footer a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url(PHOTO/1.jpg);
+  background-image: url(1.jpg);
 }
 
 .gingerbread-man-container::after {
@@ -551,7 +551,7 @@ footer a {
   right: 0;
   bottom: 0;
   left: 0;
-  background-image: url(PHOTO/1.jpg);
+  background-image: url(1.jpg);
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -855,7 +855,7 @@ footer a {
   height: 100%;
   align-items: center;
   justify-content: center;
-  background-image: url(PHOTO/2.jpeg);
+  background-image: url(2.jpeg);
   background-size: cover;
 }
 
