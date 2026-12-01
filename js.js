@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // Aktuális dátum
-    const today = new Date(2026, 11, 10);
+    const today = new Date();
 
     const currentDay = today.getDate();
     const currentMonth = today.getMonth();
