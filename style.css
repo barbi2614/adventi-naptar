@@ -539,21 +539,21 @@ footer a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url(1.jpg);
+  background-image: url(PHOTO/1.jpg);
+  background-size: contain;
+  background-repeat: no-repeat;
+
 }
 
 .gingerbread-man-container::after {
   content: "";
-  display: block;
   position: fixed;
   z-index: -1;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
-  background-image: url(1.jpg);
-  background-size: cover;
-  background-repeat: no-repeat;
+ 
 }
 
 .gingerbread-man {
@@ -585,7 +585,6 @@ footer a {
   position: absolute;
   width: 5rem;
   height: 5rem;
-  background-color: var(--ginger-color);
   border-radius: 2.2rem;
   transform: rotate(-15deg);
 }
@@ -855,7 +854,7 @@ footer a {
   height: 100%;
   align-items: center;
   justify-content: center;
-  background-image: url(2.jpeg);
+  background-image: url(PHOTO/2.jpeg);
   background-size: cover;
 }
 
@@ -986,22 +985,14 @@ footer a {
  */
 
 .stocking-container {
-  --stocking-background: #b2b09b;
-  --stocking-red: #a93f55;
-  --stocking-heel: #f2545b;
-  --stocking-blue: rgba(25, 50, 60, 0.4);
-  --stocking-wool: #f3f7f0;
-
   display: flex;
   width: 100%;
   height: 100%;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(
-    circle at center,
-    var(--stocking-background) 0,
-    rgb(25, 50, 60) 200%
-  );
+  background-image: url(PHOTO/3.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .stocking {
@@ -1122,13 +1113,9 @@ footer a {
  * https://codepen.io/johnnyfekete/pen/NWRxmwG
  */
 .gift-box-day {
-  background: linear-gradient(
-    200deg,
-    #1d3557 33%,
-    #457b9d 33%,
-    #457b9d 66%,
-    #a8dadc 66%
-  );
+  background-image: url(PHOTO/4.jpeg);
+  background-size: cover;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1325,21 +1312,19 @@ footer a {
  * https://codepen.io/johnnyfekete/pen/wvzGoRr
  */
 .sledge-container {
-  background: linear-gradient(-20deg, #f8f9fa 60%, #3d405b 60%);
   display: flex;
   align-items: center;
   justify-content: center;
+  background-image: url(PHOTO/5.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .sledge {
-  --sledge-runner: #6c757d;
-  --sledge-wood-light: #9c6644;
-  --sledge-wood-dark: #7f5539;
-  --sledge-edge: #2d1e14;
 
   width: 20rem;
-  height: 10rem;
-  position: relative;
+ height: 10rem;
+  position: relative; 
   transform: rotate(-16deg) scale(0.25) translateX(-7rem) translateY(-5rem);
 }
 
@@ -1470,21 +1455,9 @@ footer a {
  */
 .santa-container {
   display: flex;
-  background: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 1rem,
-      rgba(154, 140, 152, 0.3) 1rem,
-      rgba(154, 140, 152, 0.3) 2rem
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 1rem,
-      rgba(154, 140, 152, 0.3) 1rem,
-      rgba(154, 140, 152, 0.3) 2rem
-    ),
-    linear-gradient(to bottom, #f2e9e4, #f2e9e4);
+  background-image: url(PHOTO/6.jpeg);
+  background-size: contain;
+  background-repeat: no-repeat;
   align-items: center;
   justify-content: center;
 }
