@@ -1815,7 +1815,8 @@ footer a {
   align-items: center;
   justify-content: center;
   margin: 0;
-  background: #000000;
+  background-image: url(PHOTO/7.jpg);
+  background-size: cover;
 }
 
 .candle {
@@ -3361,11 +3362,11 @@ footer a {
  * https://codepen.io/johnnyfekete/pen/KKgMLym
  */
 .candycane-container {
-  --candycane-background: #1a535c;
-  --candycane-red: #ff0054;
-  --candycane-white: #ffffff;
+  
 
-  background-color: var(--candycane-background);
+  background-image: url(PHOTO/8.jpg);
+  background-size: contain;
+  background-repeat: no-repeat;
   margin: 0;
   height: 100vh;
   align-items: center;
@@ -3445,7 +3446,9 @@ footer a {
  * https://codepen.io/johnnyfekete/pen/VwKKMKE
  */
 .hot-chocolate-container {
-  background-color: #aa78a6;
+  background-image: url(PHOTO/9.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
