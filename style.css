@@ -3653,7 +3653,9 @@ footer a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at center, #ffcdb2 40%, #f08080 100%);
+  background-image: url(PHOTO/10.jpeg);
+  background-repeat: no-repeat;
+  background-size: contain;
   margin: 0;
 }
 
@@ -3835,7 +3837,9 @@ footer a {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  background-color: #2b2d42;
+  background-image: url(PHOTO/11.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
   height: 100%;
   margin: 0;
   position: relative;
