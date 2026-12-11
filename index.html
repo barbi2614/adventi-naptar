@@ -620,7 +620,7 @@
             </div>
           </div>
         </div>
-        <div class="title-container"><a href="https://www.youtube.com/watch?v=emht2dDOKCs" target="_blank" title="Tü tü tü tü tü tü"></a>
+        <div class="title-container"><a href="https://www.youtube.com/watch?v=emht2dDOKCs" target="_blank" title="Link to source code">Tü tü tü tü tü tü</a>
         </div>
       </label>
     </div>
@@ -634,7 +634,7 @@
         <div class="inside">
           <div class="polar-bear-container">
             <div class="polar-bear">
-              <div class="polar-bear__body">
+              <!-- <div class="polar-bear__body">
                 <div class="polar-bear__foot polar-bear__foot--left">
                   <div class="polar-bear__print"></div>
                   <div class="polar-bear__fingers"></div>
@@ -645,8 +645,8 @@
                 </div>
                 <div class="polar-bear__arm--left"></div>
                 <div class="polar-bear__arm--right"></div>
-              </div>
-              <div class="polar-bear__head">
+              </div>  -->
+              <!-- <div class="polar-bear__head">
                 <div class="polar-bear__face"></div>
                 <div class="polar-bear__scarf-line"></div>
                 <div class="polar-bear__scarf"></div>
@@ -659,11 +659,70 @@
                 <div class="polar-bear__lip polar-bear__lip--left"></div>
                 <div class="polar-bear__lip polar-bear__lip--right"></div>
                 <div class="polar-bear__nose"></div>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>
-        <div class="title-container"><a href="https://codepen.io/johnnyfekete/pen/qBaRZXV" target="_blank" title="Link to source code">Polar bear</a>
+        <div class="title-container"> <button id="szinGomb" onclick="szinValtas()">
+          Gondolj egy színre
+      </button>
+  
+      <script>
+        let aktualis = 0;
+    
+        // Lehetséges színek
+        let szinek = [
+            "yellow",
+            "green",
+            "pink",
+            "black",
+            "blue",
+            "purple",
+            "orange",
+            "maroon"
+        ];
+    
+        // Színek véletlenszerű összekeverése
+        szinek.sort(() => Math.random() - 0.5);
+    
+        // Szövegek sorrendje változatlan
+        const szovegek = [
+            "Tessék?",
+            "Nincs jel",
+            "Nem értem",
+            "Tessék?",
+            "Biztos?",
+            "Tessék?",
+            "Tessék?",
+            "Ezt kellett volna kitalálni!"
+        ];
+    
+        function szinValtas() {
+            const gomb = document.getElementById("szinGomb");
+    
+            if (aktualis < szinek.length) {
+                gomb.style.backgroundColor = szinek[aktualis];
+    
+                // Fekete gombnál fehér szöveg
+                gomb.style.color =
+                    szinek[aktualis] === "black" ? "white" : "black";
+    
+                gomb.textContent = szovegek[aktualis];
+
+                if (aktualis === 6) {
+            const hang = new Audio("szinozon.mp3");
+            hang.play();
+        }
+    
+                aktualis++;
+            } else {
+                aktualis = 0;
+                gomb.style.backgroundColor = "white";
+                gomb.style.color = "black";
+                gomb.textContent = "Gondolj egy színre";
+            }
+        }
+    </script>
         </div>
       </label>
     </div>
@@ -676,7 +735,7 @@
         </div>
         <div class="inside">
           <div class="elf-hat-container">
-            <div class="elf-hat">
+            <!-- <div class="elf-hat">
               <div class="elf-hat__main"></div>
               <div class="elf-hat__main-shadow"></div>
               <div class="elf-hat__gold elf-hat__gold--main"></div>
@@ -688,11 +747,11 @@
               <div class="elf-hat__gold elf-hat__gold--left"></div>
               <div class="elf-hat__gold elf-hat__gold--left-center"></div>
               <div class="elf-hat__gold elf-hat__gold--right-center"></div>
-              <div class="elf-hat__gold elf-hat__gold--right"></div>
-            </div>
+              <div class="elf-hat__gold elf-hat__gold--right"></div> 
+            </div> -->
           </div>
         </div>
-        <div class="title-container"><a href="https://codepen.io/johnnyfekete/pen/JjREvyo" target="_blank" title="Link to source code">Elf hat</a>
+        <div class="title-container"><a href="https://www.youtube.com/watch?v=tGXJyPdQS_o" target="_blank" title="Link to source code">Invito dementor</a>
         </div>
       </label>
     </div>
@@ -706,7 +765,7 @@
         <div class="inside">
           <div class="ornaments-container">
             <div class="ornaments">
-              <div class="branch branch-1">
+              <!-- <div class="branch branch-1">
                 <div class="spikes-upper"></div>
                 <div class="spikes-lower"></div>
                 <div class="spikes-end"></div>
@@ -724,11 +783,11 @@
               </div>
               <div class="ornament ornament-3">💜
                 <div class="hanger"></div>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>
-        <div class="title-container"><a href="https://codepen.io/johnnyfekete/pen/qBarZVj" target="_blank" title="Link to source code">Branch with ornaments</a>
+        <div class="title-container"><a href="https://www.deszy-konyv.hu/2020/10/kviz-gyuruk-ura-filmtrilogia-melyik.html" target="_blank" title="Link to source code">Fussatok bolondok!</a>
         </div>
       </label>
     </div>
