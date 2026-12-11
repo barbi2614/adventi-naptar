@@ -106,6 +106,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+        //dementor
+function showGhost() {
+    const ghost = document.createElement("img");
+
+    ghost.src = "dementor.png";
+    ghost.classList.add("ghost-animation");
+
+    document.body.appendChild(ghost);
+
+    ghost.addEventListener("animationend", () => {
+        ghost.remove();
+    });
+}
+
+document.querySelector(".day-13 input").addEventListener("change", function() {
+    if (this.checked) {
+        showGhost();
+    }
+});
+
     });
 
 });
