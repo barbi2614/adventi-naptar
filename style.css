@@ -4179,7 +4179,9 @@ footer a {
   justify-content: center;
   height: 100%;
   margin: 0;
-  background-color: #64b6ac;
+  background-image: url(PHOTO/12.jpeg);
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .polar-bear {
@@ -4521,17 +4523,14 @@ footer a {
  * https://codepen.io/johnnyfekete/pen/JjREvyo
  */
 .elf-hat-container {
-  --elf-hat-background: #333533;
-  --elf-hat-red: #bf0603;
-  --elf-hat-red-shadow: #8d0801;
-  --elf-hat-gold: #fec601;
-  --elf-hat-green: #7cb518;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
   margin: 0;
-  background: var(--elf-hat-background);
+  background-image: url(PHOTO/13.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .elf-hat {
@@ -4736,13 +4735,9 @@ footer a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(
-    circle at 100%,
-    #6930c3 0%,
-    #56cfe1 40%,
-    #72efdd 70%,
-    #80ffdb 100%
-  );
+  background-image: url(PHOTO/14.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
   height: 100%;
   margin: 0;
 }
@@ -8074,4 +8069,59 @@ footer a {
 
 .day.is-locked .door {
   cursor: not-allowed;
+}
+
+button {
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 20px 40px;
+  font-size: 22px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Szellem animáció */
+.ghost-animation {
+  position: fixed;
+  width: 180px;
+  height: auto;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.2);
+  opacity: 0;
+  z-index: 99999;
+  pointer-events: none;
+
+  animation: ghostFly 3s ease-in forwards;
+}
+
+@keyframes ghostFly {
+  0% {
+      bottom: -100px;
+      transform: translateX(-50%) scale(0.2) rotate(-15deg);
+      opacity: 0;
+  }
+
+  15% {
+      opacity: 1;
+  }
+
+  50% {
+      bottom: 40%;
+      transform: translateX(-50%) scale(1.5) rotate(10deg);
+      opacity: 1;
+  }
+
+  80% {
+      bottom: 60%;
+      transform: translateX(-50%) scale(3) rotate(-5deg);
+      opacity: 0.8;
+  }
+
+  100% {
+      bottom: 70%;
+      transform: translateX(-50%) scale(4.5);
+      opacity: 0;
+  }
 }
