@@ -129,3 +129,75 @@ document.querySelector(".day-13 input").addEventListener("change", function() {
     });
 
 });
+
+const secretMessages = [
+    "HÉ TE, BAJSZOS SRÁC",
+    "IGEN, HOZZÁD BESZÉLEK",
+    "MOST NINCS ITT A DRÁGÁD, EZÉRT EZ MARADJON SZIGORÚAN KETTŐNK KÖZT",
+    "DE MUTATOK NEKED EGY SZUPER TITKOS KÉPET, AMIRŐL NEM SZABAD KIDERÜLNIE, HOGY LÁTTAD",
+    "ELŐRE SZÓLOK CSAKIS SAJÁT FELELŐSSÉGRE. HA KÉSZEN ÁLLSZ, NYOMD MEG A NAGY PIROS GOMBOT"
+];
+
+let secretTimer;
+
+function startSecretMessages() {
+
+    clearTimeout(secretTimer);
+
+    const popup = document.getElementById("secretPopup");
+    const text = document.getElementById("secretText");
+    const button = document.getElementById("secretButton");
+    const secretImage = document.getElementById("secretImagePopup");
+
+    // Alaphelyzet
+    button.style.display = "none";
+    popup.style.display = "flex";
+    secretImage.style.display = "none";
+
+    let index = 0;
+
+    function showNextMessage() {
+
+        text.style.animation = "none";
+        void text.offsetWidth;
+        text.style.animation = "textAppear 0.6s ease";
+
+        text.textContent = secretMessages[index];
+
+        index++;
+
+        if (index < secretMessages.length) {
+            secretTimer = setTimeout(showNextMessage, 4500);
+        } else {
+            button.style.display = "inline-block";
+        }
+    }
+
+    showNextMessage();
+
+    // Piros gomb: csak kattintásra jelenik meg a kép
+    button.onclick = function() {
+        clearTimeout(secretTimer);
+
+        popup.style.display = "none";
+        secretImage.style.display = "flex";
+    };
+}
+
+
+// KIZÁRÓLAG A 15-ÖS ABLAK FIGYELÉSE
+document.addEventListener("DOMContentLoaded", function() {
+
+    const day15 = document.querySelector(".day-15 input");
+
+    if (day15) {
+        day15.addEventListener("change", function() {
+
+            if (this.checked) {
+                startSecretMessages();
+            }
+
+        });
+    }
+
+});
