@@ -232,3 +232,30 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 });
+
+//16
+const shadowLink = document.getElementById("shadowLink");
+const spotlightTitle = document.getElementById("spotlightTitle");
+
+let spotlightActive = false;
+
+shadowLink.addEventListener("click", function(event) {
+
+    if (!spotlightActive) {
+        // Első kattintás: sötétítés bekapcsolása
+        event.preventDefault();
+
+        document.body.classList.add("spotlight-active");
+        spotlightTitle.classList.add("spotlight-title");
+
+        spotlightActive = true;
+
+    } else {
+        // Második kattintás: eredeti link megnyitása
+        document.body.classList.remove("spotlight-active");
+        spotlightTitle.classList.remove("spotlight-title");
+
+        spotlightActive = false;
+    }
+
+});
