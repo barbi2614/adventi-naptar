@@ -8273,29 +8273,34 @@ button {
 
 /* 16 */
 
-/* Sötétítő réteg */
-#darkOverlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.97);
-    opacity: 0;
-    visibility: hidden;
-    z-index: 9998;
-    transition: opacity 1s ease, visibility 1s ease;
-    pointer-events: none;
+/* TELJES BODY ELSÖTÉTÍTÉSE */
+body.spotlight-active {
+    background: #000 !important;
+    background-color: #000 !important;
+    overflow: hidden !important;
 }
 
-/* Aktivált sötétség */
-body.spotlight-active #darkOverlay {
-    opacity: 1;
-    visibility: visible;
+/* Minden body elem elrejtése */
+body.spotlight-active > * {
+    visibility: hidden !important;
 }
 
-/* A megvilágított cím */
-.title-container.spotlight-title {
-    position: relative;
-    z-index: 9999;
-    isolation: isolate;
+/* Csak a title-container marad látható */
+body.spotlight-active > .title-container {
+    visibility: visible !important;
+}
+
+/* A megvilágított teljes div */
+body.spotlight-active > .title-container.spotlight-title {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 999999 !important;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     background: radial-gradient(
         ellipse at center,
@@ -8306,17 +8311,15 @@ body.spotlight-active #darkOverlay {
     );
 
     box-shadow:
-        0 0 25px rgba(255, 210, 80, 0.5),
-        0 0 60px rgba(255, 190, 50, 0.35),
-        0 0 110px rgba(255, 170, 0, 0.2);
-
-    border-radius: 50%;
-    transition: box-shadow 1s ease;
+        inset 0 0 25px rgba(255, 210, 80, 0.3),
+        inset 0 0 60px rgba(255, 190, 50, 0.2);
 }
 
-/* A cím szövege */
+/* A link fénye */
 .title-container.spotlight-title a {
-    color: #ffe49a;
+    visibility: visible !important;
+    color: #ffe49a !important;
+
     text-shadow:
         0 0 8px #ffd65c,
         0 0 20px #ffbb33,
