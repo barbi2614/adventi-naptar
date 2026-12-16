@@ -5265,7 +5265,9 @@ footer a {
   align-items: center;
   justify-content: center;
   height: 100%;
-  background-color: #ffe66d;
+  background-image: url(PHOTO/16.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .skate {
@@ -8269,3 +8271,54 @@ button {
     }
 }
 
+/* 16 */
+
+/* Sötétítő réteg */
+#darkOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.97);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9998;
+    transition: opacity 1s ease, visibility 1s ease;
+    pointer-events: none;
+}
+
+/* Aktivált sötétség */
+body.spotlight-active #darkOverlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* A megvilágított cím */
+.title-container.spotlight-title {
+    position: relative;
+    z-index: 9999;
+    isolation: isolate;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 220, 100, 0.35) 0%,
+        rgba(255, 190, 50, 0.18) 45%,
+        rgba(255, 170, 0, 0.05) 75%,
+        transparent 100%
+    );
+
+    box-shadow:
+        0 0 25px rgba(255, 210, 80, 0.5),
+        0 0 60px rgba(255, 190, 50, 0.35),
+        0 0 110px rgba(255, 170, 0, 0.2);
+
+    border-radius: 50%;
+    transition: box-shadow 1s ease;
+}
+
+/* A cím szövege */
+.title-container.spotlight-title a {
+    color: #ffe49a;
+    text-shadow:
+        0 0 8px #ffd65c,
+        0 0 20px #ffbb33,
+        0 0 40px #ff9900;
+}
