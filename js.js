@@ -2,6 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // Aktuális dátum
+    //const today = new Date();
     const today = new Date();
 
     const currentDay = today.getDate();
@@ -214,112 +215,6 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Véletlenszerű hely a képernyőn
-function movePigeon() {
-
-    if (!pigeonActive) return;
-
-    const maxX = window.innerWidth - pigeon.offsetWidth;
-    const maxY = window.innerHeight - pigeon.offsetHeight;
-
-    const randomX = Math.random() * Math.max(0, maxX);
-    const randomY = Math.random() * Math.max(0, maxY);
-
-    pigeonContainer.style.left = randomX + "px";
-    pigeonContainer.style.top = randomY + "px";
-
-    // Véletlenszerű tükrözés, hogy változzon a repülés iránya
-    pigeon.style.transform = Math.random() > 0.5
-        ? "scaleX(-1)"
-        : "scaleX(1)";
-
-    // Új hely 0,8–1,5 másodperc múlva
-    moveTimer = setTimeout(movePigeon, 950 + Math.random() * 1250);
-}
-
-// Ablak kinyitása
-day17Checkbox.addEventListener("change", function () {
-
-    clearTimeout(pigeonTimer);
-    clearTimeout(moveTimer);
-
-    if (this.checked) {
-
-        pigeonClicks = 0;
-        pigeonActive = false;
-
-        pigeonPopup.style.display = "none";
-
-        pigeonTimer = setTimeout(() => {
-            launchPigeon();
-        }, 500);
-
-    } else {
-
-        pigeonActive = false;
-        pigeonContainer.style.display = "none";
-    }
-});
-
-// Galamb megjelenése
-function launchPigeon() {
-
-    if (!day17Checkbox.checked || pigeonClicks >= 17) return;
-
-    pigeonActive = true;
-
-    pigeonContainer.style.display = "block";
-
-    // Kezdő pozíció
-    pigeonContainer.style.left =
-        Math.random() * Math.max(0, window.innerWidth - pigeon.offsetWidth) + "px";
-
-    pigeonContainer.style.top =
-        Math.random() * Math.max(0, window.innerHeight - pigeon.offsetHeight) + "px";
-
-    movePigeon();
-}
-
-// Galambra kattintás
-pigeon.addEventListener("click", function (event) {
-
-    event.preventDefault();
-
-    if (!pigeonActive) return;
-
-    pigeonActive = false;
-
-    clearTimeout(moveTimer);
-
-    pigeonClicks++;
-
-    pigeonContainer.style.display = "none";
-
-    if (pigeonClicks >= 17) {
-
-        pigeonPopup.style.display = "flex";
-
-    } else {
-
-        pigeonTimer = setTimeout(() => {
-            launchPigeon();
-        }, 1500);
-
-    }
-});
-
-// Popup bezárása
-closePigeonPopup.addEventListener("click", function () {
-    pigeonPopup.style.display = "none";
-});
-
-// Ablakméret változásakor is maradjon a képernyőn
-window.addEventListener("resize", function () {
-
-    if (pigeonActive) {
-        movePigeon();
-    }
-});
     // Kép bezárása az X gombbal
     if (closeButton) {
         closeButton.addEventListener("click", function(event) {
@@ -361,7 +256,25 @@ shadowLink.addEventListener("click", function(event) {
         document.body.classList.remove("spotlight-active");
         spotlightTitle.classList.remove("spotlight-title");
 
-        // Véletlenszerű hely a képernyőn
+        spotlightActive = false;
+    }
+
+});
+
+const pigeonContainer = document.getElementById("pigeonContainer");
+const pigeon = document.getElementById("pigeon");
+const pigeonPopup = document.getElementById("pigeonPopup");
+const closePigeonPopup = document.getElementById("closePigeonPopup");
+
+const day17 = document.querySelector(".day-17");
+const day17Checkbox = day17.querySelector('input[type="checkbox"]');
+
+let pigeonClicks = 0;
+let pigeonActive = false;
+let pigeonTimer = null;
+let moveTimer = null;
+
+// Véletlenszerű hely a képernyőn
 function movePigeon() {
 
     if (!pigeonActive) return;
@@ -466,9 +379,4 @@ window.addEventListener("resize", function () {
     if (pigeonActive) {
         movePigeon();
     }
-});
-
-        spotlightActive = false;
-    }
-
 });
