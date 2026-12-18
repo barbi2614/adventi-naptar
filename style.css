@@ -8285,7 +8285,6 @@ body.spotlight-active > .title-container.spotlight-title {
     height: auto;
     transition: top 0.8s ease, left 0.8s ease;
 }
-}
 
 #pigeon {
     display: block !important;
