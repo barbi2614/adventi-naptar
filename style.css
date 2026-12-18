@@ -8277,23 +8277,35 @@ body.spotlight-active > .title-container.spotlight-title {
 }
 
 #pigeonContainer {
+    position: fixed !important;
     display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 99999;
-    cursor: crosshair;
+    z-index: 999999 !important;
+    pointer-events: auto;
+    width: 130px;
+    height: auto;
     transition: top 0.8s ease, left 0.8s ease;
+}
 }
 
 #pigeon {
-    display: block;
-    width: 130px;
+    display: block !important;
+    width: 110px;
     height: auto;
-    cursor: crosshair;
-    user-select: none;
-    -webkit-user-drag: none;
-    mix-blend-mode: multiply;
+    max-width: none !important;
+    object-fit: contain;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    #pigeonContainer {
+        z-index: 999999 !important;
+    }
+
+    #pigeon {
+        width: 90px;
+    }
 }
 
 /* Kirepülés */
