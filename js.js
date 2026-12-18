@@ -2,8 +2,8 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // Aktuális dátum
-    //const today = new Date();
     const today = new Date();
+    //const today = new Date(2026, 11, 20);
 
     const currentDay = today.getDate();
     const currentMonth = today.getMonth();
@@ -279,8 +279,8 @@ function movePigeon() {
 
     if (!pigeonActive) return;
 
-    const maxX = window.innerWidth - pigeon.offsetWidth;
-    const maxY = window.innerHeight - pigeon.offsetHeight;
+const maxX = document.documentElement.clientWidth - pigeon.offsetWidth;
+const maxY = document.documentElement.clientHeight - pigeon.offsetHeight;
 
     const randomX = Math.random() * Math.max(0, maxX);
     const randomY = Math.random() * Math.max(0, maxY);
