@@ -5683,7 +5683,9 @@ footer a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #bee3db;
+  background-image: url(PHOTO/18.jpeg);
+  background-repeat: no-repeat;
+  background-size: cover;
   height: 100%;
   margin: 0;
 }
@@ -6052,7 +6054,9 @@ footer a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #577399;
+  background-image: url(PHOTO/19.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
   height: 100%;
 }
 
@@ -8395,4 +8399,168 @@ body.spotlight-active > .title-container.spotlight-title {
     .pigeon-popup-content p {
         font-size: 16px;
     }
+}
+
+#smokeOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    overflow: hidden;
+    pointer-events: none;
+    background: rgba(180, 185, 190, 0.15);
+    opacity: 0;
+}
+
+#smokeOverlay.active {
+    display: block;
+    animation: smokeAppear 3s ease forwards;
+}
+
+@keyframes smokeAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.smoke-cloud {
+    position: absolute;
+    width: 85vw;
+    height: 85vw;
+    max-width: 1000px;
+    max-height: 1000px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(245,245,245,0.85) 0%,
+        rgba(210,215,220,0.65) 25%,
+        rgba(170,175,180,0.35) 50%,
+        transparent 75%
+    );
+
+    filter: blur(35px);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cloud1 { left: -25%; bottom: -40%; }
+.cloud2 { right: -25%; bottom: -35%; }
+.cloud3 { left: 10%; top: -45%; }
+.cloud4 { right: -20%; top: -40%; }
+.cloud5 { left: -40%; top: 15%; }
+.cloud6 { right: -40%; top: 20%; }
+.cloud7 { left: 15%; bottom: -45%; }
+.cloud8 { right: 10%; top: 10%; }
+.cloud9 { left: 30%; top: 20%; }
+.cloud10 { right: 25%; bottom: -40%; }
+
+#smokeOverlay.active .cloud1 {
+    animation: smoke1 8s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud2 {
+    animation: smoke2 9s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud3 {
+    animation: smoke3 10s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud4 {
+    animation: smoke4 8s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud5 {
+    animation: smoke5 9s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud6 {
+    animation: smoke6 11s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud7 {
+    animation: smoke7 8s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud8 {
+    animation: smoke8 10s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud9 {
+    animation: smoke9 9s ease-in-out infinite alternate;
+}
+#smokeOverlay.active .cloud10 {
+    animation: smoke10 11s ease-in-out infinite alternate;
+}
+
+@keyframes smoke1 {
+    from { transform: translate(-20%,20%) scale(.7); opacity: 0; }
+    to { transform: translate(40%,-40%) scale(1.5); opacity: .9; }
+}
+@keyframes smoke2 {
+    from { transform: translate(20%,20%) scale(.8); opacity: 0; }
+    to { transform: translate(-40%,-30%) scale(1.6); opacity: .85; }
+}
+@keyframes smoke3 {
+    from { transform: translate(-10%,-20%) scale(.8); opacity: 0; }
+    to { transform: translate(30%,40%) scale(1.5); opacity: .9; }
+}
+@keyframes smoke4 {
+    from { transform: translate(20%,-20%) scale(.7); opacity: 0; }
+    to { transform: translate(-40%,40%) scale(1.5); opacity: .9; }
+}
+@keyframes smoke5 {
+    from { transform: translate(-30%,0) scale(.8); opacity: 0; }
+    to { transform: translate(30%,20%) scale(1.5); opacity: .85; }
+}
+@keyframes smoke6 {
+    from { transform: translate(30%,0) scale(.8); opacity: 0; }
+    to { transform: translate(-30%,20%) scale(1.5); opacity: .9; }
+}
+@keyframes smoke7 {
+    from { transform: translate(-20%,30%) scale(.7); opacity: 0; }
+    to { transform: translate(30%,-40%) scale(1.6); opacity: .9; }
+}
+@keyframes smoke8 {
+    from { transform: translate(20%,-20%) scale(.8); opacity: 0; }
+    to { transform: translate(-30%,30%) scale(1.5); opacity: .85; }
+}
+@keyframes smoke9 {
+    from { transform: translate(0,20%) scale(.7); opacity: 0; }
+    to { transform: translate(-20%,-30%) scale(1.5); opacity: .9; }
+}
+@keyframes smoke10 {
+    from { transform: translate(10%,20%) scale(.8); opacity: 0; }
+    to { transform: translate(-20%,-30%) scale(1.5); opacity: .85; }
+}
+
+@media (max-width: 600px) {
+    .smoke-cloud {
+        filter: blur(25px);
+    }
+}
+
+
+.title-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center;
+    width: 100%;
+    height: auto !important;
+    overflow: visible !important;
+    gap: 12px;
+}
+
+.title-container .audio-list {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100%;
+    height: auto !important;
+    overflow: visible !important;
+    gap: 10px;
+}
+
+.title-container .audio-list audio {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 250px;
+    max-width: 90%;
+    height: 45px;
 }
