@@ -380,3 +380,37 @@ window.addEventListener("resize", function () {
         movePigeon();
     }
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const day19 = document.querySelector(".day-19");
+    const checkbox18 = day19.querySelector('input[type="checkbox"]');
+    const smokeOverlay = document.getElementById("smokeOverlay");
+
+    checkbox18.addEventListener("change", function () {
+
+        if (this.checked) {
+
+            smokeOverlay.style.display = "block";
+
+            smokeOverlay.classList.remove("active");
+
+            void smokeOverlay.offsetWidth;
+
+            smokeOverlay.classList.add("active");
+
+        } else {
+
+            smokeOverlay.classList.remove("active");
+
+            setTimeout(() => {
+                if (!checkbox18.checked) {
+                    smokeOverlay.style.display = "none";
+                }
+            }, 300);
+
+        }
+
+    });
+
+});
